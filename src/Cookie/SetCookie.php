@@ -174,6 +174,10 @@ class SetCookie
 
     public function __toString(): string
     {
+        if (!is_array($this->data)) {
+            throw new Exception("Data must be an array.");
+        }
+        
         $str = $this->data['Name'].'='.($this->data['Value'] ?? '').'; ';
         foreach ($this->data as $k => $v) {
             if ($k === 'Domain' && $this->getHostOnly()) {
